@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; background: var(--tg-theme-secondary-bg-color); color: var(--tg-theme-text-color); padding: 15px; }
+        .card { background: var(--tg-theme-bg-color); padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .status-online { color: #31b545; font-weight: bold; }
+        .status-offline { color: #e53935; font-weight: bold; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; background: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); }
+        button { width: 100%; padding: 12px; background: #248bcf; color: white; border: none; border-radius: 8px; font-weight: 600; margin-top: 10px; }
+        .tab-btn { background: none; color: var(--tg-theme-hint-color); width: 48%; display: inline-block; border-bottom: 2px solid transparent; }
+        .tab-active { color: #248bcf; border-bottom: 2px solid #248bcf; }
+    </style>
+</head>
+<body>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+        <button class="tab-btn tab-active" onclick="showTab('create')">Add Bot</button>
+        <button class="tab-btn" onclick="showTab('status')">My Bots</button>
+    </div>
+
+    <div id="create-tab" class="card">
+        <h3>Deploy New Bot (Max 3)</h3>
+        <input type="text" id="token" placeholder="Bot Token from @BotFather">
+        <input type="text" id="name" placeholder="Bot Name (e.g., Alpha Bot)">
+        <textarea id="text" placeholder="Post Text..."></textarea>
+        <input type="text" id="channels" placeholder="Channels: @chan1, @chan2">
+        <button onclick="sendData()">Deploy Bot</button>
+    </div>
+
+    <div id="status-tab" class="card" style="display:none;">
+        <h3>Live Status</h3>
+        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <span>Bot #1: Alpha Bot</span> 
+            <span class="status-online" style="float:right;">● ONLINE</span>
+            <button style="background:#e53935; padding: 5px; font-size: 12px;">STOP BOT</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function showTab(tab) {
+            document.getElementById('create-tab').style.display = tab === 'create' ? 'block' : 'none';
+            document.getElementById('status-tab').style.display = tab === 'status' ? 'block' : 'none';
+        }
+
+        function sendData() {
+            const payload = {
+                token: document.getElementById('token').value,
+                name: document.getElementById('name').value,
+                text: document.getElementById('text').value,
+                channels: document.getElementById('channels').value,
+                bio: "Automated posting bot",
+                image: ""
+            };
+            tg.sendData(JSON.stringify(payload));
+        }
+    </script>
+</body>
+</html>
